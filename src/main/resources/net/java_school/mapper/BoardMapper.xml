@@ -90,7 +90,6 @@
     </select>
 
 <!--  MySQL or MariaDB start-->
-<!-- 
     <select id="selectListOfComments" parameterType="int" resultType="Comment" databaseId="mysql">
         SELECT 
             commentno, 
@@ -194,11 +193,10 @@
             AND (title LIKE '%${search}%' OR content LIKE '%${search}%')
             </if>
     </select>
--->    
 <!-- MySQL and MariaDB end -->
 
 <!-- Oracle start -->
-    <select id="selectListOfComments" parameterType="int" resultType="Comment" databaseId="oracle">>
+    <select id="selectListOfComments" parameterType="int" resultType="Comment" databaseId="oracle">
         SELECT 
             commentno, 
             articleno, 
