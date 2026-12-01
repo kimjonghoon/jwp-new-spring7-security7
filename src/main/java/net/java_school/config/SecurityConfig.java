@@ -51,49 +51,31 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.authorizeHttpRequests(authorize -> authorize
-				.requestMatchers(HttpMethod.DELETE, "/bbs/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.PATCH, "/bbs/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.PUT, "/bbs/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.POST, "/bbs/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.GET, "/bbs/admin/**").hasRole("ADMIN")					
+				//for test /bbs/admin/** only ADMIN Role users
+				.requestMatchers("/bbs/admin/**").hasRole("ADMIN")
+				.requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.GET, "/users/bye_confirm").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/login").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/welcome").permitAll()
-				.requestMatchers(HttpMethod.POST, "/users/signUp").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/signUp").permitAll()
-				.requestMatchers(HttpMethod.DELETE, "/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.PATCH, "/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.PUT, "/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.POST, "/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.GET, "/admin/**").hasRole("ADMIN")
-				.requestMatchers(HttpMethod.DELETE, "/users/**").authenticated()
-				.requestMatchers(HttpMethod.PATCH, "/users/**").authenticated()
-				.requestMatchers(HttpMethod.PUT, "/users/**").authenticated()
-				.requestMatchers(HttpMethod.POST, "/users/**").authenticated()
-				.requestMatchers(HttpMethod.GET, "/users/**").authenticated()
-				.requestMatchers(HttpMethod.DELETE, "/bbs/**").authenticated()
-				.requestMatchers(HttpMethod.PATCH, "/bbs/**").authenticated()
-				.requestMatchers(HttpMethod.PUT, "/bbs/**").authenticated()
-				.requestMatchers(HttpMethod.POST, "/bbs/**").authenticated()
-				.requestMatchers(HttpMethod.GET, "/bbs/**").authenticated()
+				.requestMatchers(HttpMethod.POST, "/users/signUp").permitAll()
+				.requestMatchers("/users/**").authenticated()
+				.requestMatchers(HttpMethod.GET, "/bbs/**").permitAll()
+				.requestMatchers("/bbs/**").authenticated()
 				.anyRequest().permitAll()
 			)
-			
 			.formLogin(form -> form
 					.loginPage("/users/login")
 					.loginProcessingUrl("/login")
 					.defaultSuccessUrl("/bbs/chat?page=1")
 					.failureUrl("/users/login?error=1")
 			)
-			
 			.logout(logout -> logout
 					.logoutSuccessUrl("/")
 			)
-			
 			.exceptionHandling(exceptionHandling -> exceptionHandling
 					.accessDeniedHandler(accessDeniedHandler())
 			)
-			
 			.sessionManagement(session -> session
 					.sessionConcurrency(concurrency -> concurrency
 							.maximumSessions(1)

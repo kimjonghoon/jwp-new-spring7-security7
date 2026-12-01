@@ -13,7 +13,7 @@ public class MvcWebApplicationInitializer extends AbstractAnnotationConfigDispat
 
 	@Override
 	protected Class<?>[] getRootConfigClasses() {
-		return new Class[] {DataConfig.class,MvcConfig.class,SecurityConfig.class};
+		return new Class[] {DataConfig.class,SecurityConfig.class,MvcConfig.class};
 	}
 
 	@Override
