@@ -10,8 +10,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import net.java_school.exception.MyAccessDeniedHandler;
+import net.java_school.security.CustomAuthenticationSuccessHandler;
 
 import javax.sql.DataSource;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -46,6 +48,13 @@ public class SecurityConfig {
 	public AccessDeniedHandler accessDeniedHandler() {
 		return new MyAccessDeniedHandler();
 	}
+	
+	@Bean
+	public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
+		CustomAuthenticationSuccessHandler handler = new CustomAuthenticationSuccessHandler();
+		handler.setDefaultTargetUrl("/bbs/chat?page=1"); // when prevPage and SavedRequest all is null
+		return handler;
+	}
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -55,7 +64,7 @@ public class SecurityConfig {
 				.requestMatchers("/bbs/admin/**").hasRole("ADMIN")
 				.requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.GET, "/users/bye_confirm").permitAll()
-				.requestMatchers(HttpMethod.GET, "/users/login").permitAll()
+				//.requestMatchers(HttpMethod.GET, "/users/login").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/welcome").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/signUp").permitAll()
 				.requestMatchers(HttpMethod.POST, "/users/signUp").permitAll()
@@ -67,8 +76,10 @@ public class SecurityConfig {
 			.formLogin(form -> form
 					.loginPage("/users/login")
 					.loginProcessingUrl("/login")
-					.defaultSuccessUrl("/bbs/chat?page=1")
+					//.defaultSuccessUrl("/bbs/chat?page=1")
+					.successHandler(customAuthenticationSuccessHandler())
 					.failureUrl("/users/login?error=1")
+					.permitAll()
 			)
 			.logout(logout -> logout
 					.logoutSuccessUrl("/")

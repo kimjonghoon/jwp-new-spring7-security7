@@ -11,7 +11,6 @@ import net.java_school.user.Password;
 import net.java_school.user.User;
 import net.java_school.user.UserService;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,12 +27,14 @@ import org.springframework.context.MessageSource;
 @RequestMapping("/users")
 public class UsersController {
 
-	@Autowired
-	private UserService userService;
+	private final UserService userService;
+	private final MessageSource messageSource;
 
-	@Autowired
-	private MessageSource messageSource;
-
+	public UsersController(UserService userService, MessageSource messageSource) {
+		this.userService = userService;
+		this.messageSource = messageSource;
+	}
+	
 	@GetMapping("/signUp")
 	public String signUp(Model model) {
 		model.addAttribute(WebContants.USER_KEY, new User());
@@ -60,7 +61,11 @@ public class UsersController {
 	}
 
 	@GetMapping("/login")
-	public String login() {
+	public String login(HttpServletRequest request) {
+		String referer = request.getHeader("Referer");
+		if (referer != null && !referer.contains("/users/login")) {
+			request.getSession().setAttribute("prevPage", referer);
+		}
 		return "users/login";
 	}
 
