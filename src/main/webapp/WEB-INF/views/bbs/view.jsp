@@ -3,7 +3,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
-<%@ taglib prefix="security" uri="http://www.springframework.org/security/tags"%>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags"%>
 <!DOCTYPE html>
 <html lang="<spring:message code="lang" />">
 <head>
@@ -533,12 +533,12 @@ $(document).on('click', '#all-comments', function (e) {
 <div id="content-categories">${boardName }</div>
 
 <div class="view-menu" style="margin-top: 15px;margin-bottom: 5px;">
-    <security:authorize access="hasRole('ADMIN') or (isAuthenticated() and #email == principal.username)">
+    <sec:authorize access="hasRole('ADMIN') or (isAuthenticated() and #email == principal.username)">
         <div class="fl">
             <button type="button" class="goModify"><spring:message code="modify" /></button>
             <button type="button" class="goDelete"><spring:message code="delete" /></button>
         </div>
-    </security:authorize>        
+    </sec:authorize>        
     <div class="fr">
         <c:if test="${nextArticle != null }">    
             <button type="button" title="${nextArticle.articleNo }" class="next-article"><spring:message code="next.article" /></button>
@@ -547,9 +547,9 @@ $(document).on('click', '#all-comments', function (e) {
             <button type="button" title="${prevArticle.articleNo}" class="prev-article"><spring:message code="prev.article" /></button>
         </c:if>        
         <button type="button" class="goList"><spring:message code="list" /></button>
-        <security:authorize access="isAuthenticated()">
+        <sec:authorize access="isAuthenticated()">
         <button type="button" class="goWrite"><spring:message code="new.article" /></button>
-        </security:authorize>
+        </sec:authorize>
     </div>
 </div>
 
@@ -566,14 +566,14 @@ $(document).on('click', '#all-comments', function (e) {
         <c:forEach var="file" items="${attachFileList }" varStatus="status">
             <div id="attachfile${file.attachFileNo }" class="attach-file">
 		<a href="${file.attachFileNo }" title="${file.filename }" class="download">${file.filename }</a>
-                <security:authorize access="hasRole('ADMIN') or (isAuthenticated() and #email == principal.username)">
+                <sec:authorize access="hasRole('ADMIN') or (isAuthenticated() and #email == principal.username)">
                 <a href="#" title="${file.attachFileNo }"><spring:message code="delete" /></a>
-                </security:authorize>
+                </sec:authorize>
             </div>
         </c:forEach>
     </div>
 </div>
-<security:authorize access="isAuthenticated()">
+<sec:authorize access="isAuthenticated()">
 <form:form id="addCommentForm" action="${commentsUrl}/${articleNo }" method="post" style="margin: 10px 0;">
     <div id="addComment">
         <textarea id="addComment-ta" name="memo" rows="7" cols="50"></textarea>
@@ -582,7 +582,7 @@ $(document).on('click', '#all-comments', function (e) {
         <input type="submit" value="<spring:message code="new.comments" />" />
     </div>
 </form:form>
-</security:authorize>
+</sec:authorize>
 <!--  comments begin -->
 <div id="all-comments">
 </div>
@@ -598,12 +598,12 @@ $(document).on('click', '#all-comments', function (e) {
 </div>
 
 <div class="view-menu" style="margin-bottom: 47px;">
-    <security:authorize access="hasRole('ADMIN') or (isAuthenticated() and #email == principal.username)">
+    <sec:authorize access="hasRole('ADMIN') or (isAuthenticated() and #email == principal.username)">
         <div class="fl">
             <button type="button" class="goModify"><spring:message code="modify" /></button>
             <button type="button" class="goDelete"><spring:message code="delete" /></button>
         </div>
-    </security:authorize>        
+    </sec:authorize>        
     <div class="fr">
         <c:if test="${nextArticle != null }">    
             <button type="button" title="${nextArticle.articleNo }" class="next-article"><spring:message code="next.article" /></button>
@@ -612,9 +612,9 @@ $(document).on('click', '#all-comments', function (e) {
             <button type="button" title="${prevArticle.articleNo}" class="prev-article"><spring:message code="prev.article" /></button>
         </c:if>        
         <button type="button" class="goList"><spring:message code="list" /></button>
-        <security:authorize access="isAuthenticated()">
+        <sec:authorize access="isAuthenticated()">
         <button type="button" class="goWrite"><spring:message code="new.article" /></button>
-        </security:authorize>
+        </sec:authorize>
     </div>
 </div>
 
@@ -685,9 +685,9 @@ pageContext.setAttribute("writeDate", df.format((java.util.Date) writeDate));
 </div>
 
 <div id="list-menu">
-    <security:authorize access="isAuthenticated()">
+    <sec:authorize access="isAuthenticated()">
     <button type="button" class="goWrite"><spring:message code="new.article" /></button>
-    </security:authorize>
+    </sec:authorize>
 </div>
 <form id="searchForm" action="${bbsUrl}/${boardCd }" method="get">
     <input type="hidden" name="page" value="1" />
