@@ -64,8 +64,8 @@ public class SecurityConfig {
 				.requestMatchers("/bbs/admin/**").hasRole("ADMIN")
 				.requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.GET, "/users/bye_confirm").permitAll()
-				//.requestMatchers(HttpMethod.GET, "/users/login").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/welcome").permitAll()
+				.requestMatchers(HttpMethod.GET, "/users/login").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/signUp").permitAll()
 				.requestMatchers(HttpMethod.POST, "/users/signUp").permitAll()
 				.requestMatchers("/users/**").authenticated()
@@ -75,8 +75,6 @@ public class SecurityConfig {
 			)
 			.formLogin(form -> form
 					.loginPage("/users/login")
-					.loginProcessingUrl("/login")
-					//.defaultSuccessUrl("/bbs/chat?page=1")
 					.successHandler(customAuthenticationSuccessHandler())
 					.failureUrl("/users/login?error=1")
 					.permitAll()
