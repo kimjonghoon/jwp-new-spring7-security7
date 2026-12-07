@@ -60,8 +60,7 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.authorizeHttpRequests(authorize -> authorize
-				//for test /bbs/admin/** only ADMIN Role users
-				.requestMatchers("/bbs/admin/**").hasRole("ADMIN")
+				.requestMatchers("/bbs/admin/**").hasRole("ADMIN") //for test /bbs/admin/** only ADMIN Role users
 				.requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.GET, "/users/bye_confirm").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/welcome").permitAll()
