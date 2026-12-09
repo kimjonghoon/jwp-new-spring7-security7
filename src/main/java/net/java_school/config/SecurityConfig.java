@@ -12,7 +12,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
-import net.java_school.exception.MyAccessDeniedHandler;
 import net.java_school.security.CustomAuthenticationSuccessHandler;
 
 import javax.sql.DataSource;
@@ -44,11 +43,6 @@ public class SecurityConfig {
 		return jdbcDao;
 	}
 
-	@Bean
-	public AccessDeniedHandler accessDeniedHandler() {
-		return new MyAccessDeniedHandler();
-	}
-	
 	@Bean
 	public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
 		CustomAuthenticationSuccessHandler handler = new CustomAuthenticationSuccessHandler();
@@ -82,11 +76,6 @@ public class SecurityConfig {
 			.logout(logout -> logout
 					.logoutSuccessUrl("/")
 			)
-			/*
-			.exceptionHandling(exceptionHandling -> exceptionHandling
-					.accessDeniedHandler(accessDeniedHandler())
-			)
-			*/
 			.exceptionHandling(exceptionHandling -> exceptionHandling
 				.accessDeniedPage("/403")
 			)
