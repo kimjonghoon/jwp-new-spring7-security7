@@ -82,8 +82,13 @@ public class SecurityConfig {
 			.logout(logout -> logout
 					.logoutSuccessUrl("/")
 			)
+			/*
 			.exceptionHandling(exceptionHandling -> exceptionHandling
 					.accessDeniedHandler(accessDeniedHandler())
+			)
+			*/
+			.exceptionHandling(exceptionHandling -> exceptionHandling
+				.accessDeniedPage("/403")
 			)
 			.sessionManagement(session -> session
 					.sessionConcurrency(concurrency -> concurrency
