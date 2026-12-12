@@ -25,7 +25,7 @@ public class HomeController {
 	public String index() {
 		return "index";
 	}
-
+/*
 	@RequestMapping("/403")
 	public String accessDenied(HttpServletResponse response, Model model, Locale locale) {
 		String message = messageSource.getMessage("error.403", null, "Access Denied.", locale);
@@ -48,22 +48,32 @@ public class HomeController {
 		model.addAttribute("message", "Internal Server Error.");
 		return "error";
 	}
-	
+*/	
 	@RequestMapping("/error")
-	public String handleThrowable(HttpServletRequest request, Model model) {
-		// 1. 서블릿 컨테이너가 담아준 상태 코드 꺼내기 (없으면 기본 500)
+	public String handleThrowable(HttpServletRequest request, HttpServletResponse response, Model model, Locale locale) {
 		Object statusObj = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
-		int status = (statusObj != null) ? Integer.parseInt(statusObj.toString()) : 500;
+		int statusCode;
+		if (statusObj instanceof Integer code) {
+			statusCode = code;
+		} else if (response.getStatus() != HttpServletResponse.SC_OK) {
+			statusCode = response.getStatus();
+		} else {
+			statusCode = 500;
+		}
+		String message = null;
+		if (statusCode == 403) {
+			message = messageSource.getMessage("error.403", null, "Access Denied.", locale);
+		} else if (statusCode == 404) {
+			message = messageSource.getMessage("error.404", null, "Page Not Found.", locale);
+		} else {
+			Throwable throwable = (Throwable) request.getAttribute(RequestDispatcher.ERROR_EXCEPTION);
+			message = (throwable != null) ? throwable.getMessage() : "";
+		}
 		
-		// 2. 실제 발생한 예외(Throwable) 객체 꺼내기 (로그 기록이나 디버깅용)
-		Throwable throwable = (Throwable) request.getAttribute(RequestDispatcher.ERROR_EXCEPTION);
-		String exceptionMessage = (throwable != null) ? throwable.getMessage() : "";
+		model.addAttribute("statusCode", statusCode);
+		model.addAttribute("message", message);
 		
-		model.addAttribute("status", status);
-		model.addAttribute("message", "An unexpected error occurred.");
-		model.addAttribute("exception", exceptionMessage); // 필요 시 화면에 노출 (운영 환경에서는 보안상 숨김 권장)
-		
-		return "error/errorPage";
+		return "error";
 	}
 
 	@GetMapping("/check-thread")

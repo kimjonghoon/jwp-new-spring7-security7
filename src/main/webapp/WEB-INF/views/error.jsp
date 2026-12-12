@@ -26,16 +26,15 @@
 	
 	<div id="container">
 		<div id="content">
+
 <!-- content begin -->
 <div id="content-categories">Error</div>
 <h2>Error</h2>
 <p><spring:message code="error.msg" /></p>
-<c:if test="${not empty status}">
-	<h3>${status}</h3>
-	<p>${message}</p>
-	<p>${exception}</p>
-</c:if>
+<h3>${statusCode}</h3>
+<p>${message}</p>
 <!-- content end -->
+
 		</div>
 	</div>
 

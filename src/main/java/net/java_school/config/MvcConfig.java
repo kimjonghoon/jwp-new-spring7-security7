@@ -92,7 +92,7 @@ public class MvcConfig implements WebMvcConfigurer {
 	public MultipartResolver multipartResolver() {
 		return new StandardServletMultipartResolver();
 	}
-
+/*
 	@Bean
 	public SimpleMappingExceptionResolver exceptionMappingResolver() {
 		SimpleMappingExceptionResolver resolver = new SimpleMappingExceptionResolver();
@@ -106,5 +106,5 @@ public class MvcConfig implements WebMvcConfigurer {
 	   
 	   return resolver;
 	}
-	
+*/	
 }
