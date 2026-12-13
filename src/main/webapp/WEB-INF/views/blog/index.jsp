@@ -48,7 +48,6 @@
 </article>
 <script defer>
 const contextPath = document.getElementById('app-meta').dataset.contextPath;
-console.log("contextPath : "+contextPath);
 // 1. 외부 매핑된 폴더 안의 posts.json 파일을 직접 요청
 fetch(`\${contextPath}/resources/docs/posts.json`)
 	.then(response => {
