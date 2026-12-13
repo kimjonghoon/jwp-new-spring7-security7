@@ -1,7 +1,6 @@
 package net.java_school.config;
 
 import java.util.Locale;
-import java.util.Properties;
 
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
@@ -18,7 +17,6 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.ViewResolverRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.springframework.web.servlet.handler.SimpleMappingExceptionResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
@@ -92,19 +90,4 @@ public class MvcConfig implements WebMvcConfigurer {
 	public MultipartResolver multipartResolver() {
 		return new StandardServletMultipartResolver();
 	}
-/*
-	@Bean
-	public SimpleMappingExceptionResolver exceptionMappingResolver() {
-		SimpleMappingExceptionResolver resolver = new SimpleMappingExceptionResolver();
-		
-		Properties mappings = new Properties();
-		//test
-		mappings.put("net.java_school.exception.AuthenticationException", "error");
-		
-		resolver.setExceptionMappings(mappings);
-	   resolver.setDefaultErrorView("error");
-	   
-	   return resolver;
-	}
-*/	
 }
