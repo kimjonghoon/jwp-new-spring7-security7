@@ -9,6 +9,7 @@
 <title><spring:message code="blog.title" /></title>
 <meta name="Keywords" content="<spring:message code="blog.keys" />" />
 <meta name="Description" content="<spring:message code="blog.desc" />" />
+<meta id="app-meta" data-context-path="${pageContext.request.contextPath}"/>
 <%@ include file="../inc/common-meta-links-scripts.jsp" %>
 <script src="<c:url value="/resources/js/commons.js"/>"></script>
 <style>
@@ -45,9 +46,11 @@
 <article id="blog-posts-container">
 	<p></p>
 </article>
-<script>
+<script defer>
+const contextPath = document.getElementById('app-meta').dataset.contextPath;
+console.log("contextPath : "+contextPath);
 // 1. 외부 매핑된 폴더 안의 posts.json 파일을 직접 요청
-fetch('/resources/docs/posts.json')
+fetch(`\${contextPath}/resources/docs/posts.json`)
 	.then(response => {
 		if (!response.ok) throw new Error('목록을 불러오지 못했습니다.');
 		return response.json();
