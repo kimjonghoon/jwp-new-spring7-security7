@@ -23,10 +23,10 @@ public interface BoardMapper {
     public void updateBoard(Board board);
 
     //목록
-    public List<Article> selectListOfArticles(HashMap<String, String> hashmap);
+    public List<Article> selectListOfArticles(HashMap<String, Object> hashmap);
 
     //총 레코드
-    public int selectCountOfArticles(HashMap<String, String> hashmap);
+    public int selectCountOfArticles(HashMap<String, Object> hashmap);
 
     //글쓰기
     public int insert(Article article);

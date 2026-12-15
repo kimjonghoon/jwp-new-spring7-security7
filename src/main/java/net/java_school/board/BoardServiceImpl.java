@@ -35,13 +35,13 @@ public class BoardServiceImpl implements BoardService {
     }
 
     @Override
-    public List<Article> getArticleList(HashMap<String, String> hashmap) {
+    public List<Article> getArticleList(HashMap<String, Object> hashmap) {
         return boardMapper.selectListOfArticles(hashmap);
     }
 
     @Override
     public int getTotalRecord(String boardCd, String search) {
-        HashMap<String, String> hashmap = new HashMap<>();
+        HashMap<String, Object> hashmap = new HashMap<>();
         hashmap.put("boardCd", boardCd);
         hashmap.put("search", search);
 
