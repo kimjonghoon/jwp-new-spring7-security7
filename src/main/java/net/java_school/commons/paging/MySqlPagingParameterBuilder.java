@@ -7,14 +7,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Profile("mysql")
-public class MysqlPagingBuilder implements PagingParameterBuilder {
+public class MySqlPagingParameterBuilder implements PagingParameterBuilder {
 
 	@Override
 	public void applyPaging(Map<String, Object> map, int page, int recordsPerPage) {
 		Integer offset = (page - 1) * recordsPerPage;
 		Integer rowCount = recordsPerPage;
 		map.put("offset", offset);
-		map.put("rowCount", rowCount);		
+		map.put("rowCount", rowCount);
 	}
-
 }

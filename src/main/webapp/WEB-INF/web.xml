@@ -4,24 +4,14 @@
   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
                       https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
   version="6.1">
- 
-<display-name>jwp new source</display-name>
-<!-- 에러 페이지 통합 
-	<error-page>
-		<error-code>404</error-code>
-		<location>/404</location>
-	</error-page>
-	
-	<error-page>
-		<error-code>500</error-code>
-		<location>/500</location>
-	</error-page>
 
-	<error-page>
-		<exception-type>java.lang.Throwable</exception-type>
-		<location>/error</location>
-	</error-page>
- -->
+	<display-name>jwp new source</display-name>
+
+	<context-param>
+		<param-name>spring.profiles.default</param-name>
+		<param-value>oracle</param-value>
+	</context-param>
+
 	<error-page>
 		<location>/error</location>
 	</error-page>

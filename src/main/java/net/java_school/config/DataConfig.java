@@ -10,12 +10,12 @@ import org.apache.ibatis.mapping.VendorDatabaseIdProvider;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.annotation.MapperScan;
-import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
-@Configurable
+@Configuration
 @MapperScan(basePackages = "net.java_school.mapper")
 public class DataConfig {
 	
@@ -25,9 +25,9 @@ public class DataConfig {
 		this.applicationContext = applicationContext;
 	}
 	
-	@Bean("dataSource")
-	@Profile({"oracle", "default"})
-	public DataSource dataSource() {
+	@Bean(name = "dataSource", destroyMethod = "close")
+	@Profile({"oracle"})
+	public DataSource oracleDataSource() {
 		BasicDataSource dataSource = new BasicDataSource();
 		dataSource.setDriverClassName("oracle.jdbc.driver.OracleDriver");
 		dataSource.setUrl("jdbc:oracle:thin:@localhost:1521:XE");
@@ -43,7 +43,7 @@ public class DataConfig {
 		return dataSource;
 	}
 	
-	@Bean("dataSource")
+	@Bean(name = "dataSource", destroyMethod = "close")
 	@Profile("mysql")
 	public DataSource mysqlDataSource() {
 		BasicDataSource dataSource = new BasicDataSource();
@@ -62,10 +62,10 @@ public class DataConfig {
 	}
 
 	@Bean
-	public SqlSessionFactory sqlSessionFactory() throws Exception {
+	public SqlSessionFactory sqlSessionFactory(DataSource dataSource, DatabaseIdProvider databaseIdProvider) throws Exception {
 		SqlSessionFactoryBean factoryBean = new SqlSessionFactoryBean();
-		factoryBean.setDataSource(dataSource());
-		factoryBean.setDatabaseIdProvider(databaseIdProvider());
+		factoryBean.setDataSource(dataSource);
+		factoryBean.setDatabaseIdProvider(databaseIdProvider);
 		factoryBean.setConfigLocation(applicationContext.getResource("classpath:mybatis-config.xml"));
 		return factoryBean.getObject();
 	}

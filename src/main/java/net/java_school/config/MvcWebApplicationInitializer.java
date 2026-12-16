@@ -2,8 +2,6 @@ package net.java_school.config;
 
 import jakarta.servlet.Filter;
 import jakarta.servlet.MultipartConfigElement;
-import jakarta.servlet.ServletContext;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRegistration.Dynamic;
 
 import org.springframework.web.filter.HiddenHttpMethodFilter;
@@ -43,9 +41,4 @@ public class MvcWebApplicationInitializer extends AbstractAnnotationConfigDispat
 		super.customizeRegistration(registration);
 	}
 	
-	@Override
-	public void onStartup(ServletContext servletContext) throws ServletException {
-		servletContext.setInitParameter("spring.profiles.default", "oracle");
-		super.onStartup(servletContext);
-	}
 }

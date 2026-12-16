@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Profile("oracle")
-public class OraclePagingBuilder implements PagingParameterBuilder {
+public class OraclePagingParameterBuilder implements PagingParameterBuilder {
 	
     @Override
 	public void applyPaging(Map<String, Object> map, int page, int recordsPerPage) {
