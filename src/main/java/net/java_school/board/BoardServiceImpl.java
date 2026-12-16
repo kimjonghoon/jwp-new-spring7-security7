@@ -85,9 +85,9 @@ public class BoardServiceImpl implements BoardService {
 
     @Override
     public Article getNextArticle(int articleNo, String boardCd, String search) {
-        HashMap<String, String> hashmap = new HashMap<>();
+        HashMap<String, Object> hashmap = new HashMap<>();
         Integer no = articleNo;
-        hashmap.put("articleNo", no.toString());
+        hashmap.put("articleNo", no);
         hashmap.put("boardCd", boardCd);
         hashmap.put("search", search);
 
@@ -96,9 +96,9 @@ public class BoardServiceImpl implements BoardService {
 
     @Override
     public Article getPrevArticle(int articleNo, String boardCd, String search) {
-        HashMap<String, String> hashmap = new HashMap<>();
+        HashMap<String, Object> hashmap = new HashMap<>();
         Integer no = articleNo;
-        hashmap.put("articleNo", no.toString());
+        hashmap.put("articleNo", no);
         hashmap.put("boardCd", boardCd);
         hashmap.put("search", search);
 

@@ -47,10 +47,10 @@ public interface BoardMapper {
     public Article selectOne(int articleNo);
 
     //다음글
-    public Article selectNextOne(HashMap<String, String> hashmap);
+    public Article selectNextOne(HashMap<String, Object> hashmap);
 
     //이전글
-    public Article selectPrevOne(HashMap<String, String> hashmap);
+    public Article selectPrevOne(HashMap<String, Object> hashmap);
 
     //첨부파일 리스트
     public List<AttachFile> selectListOfAttachFiles(int articleNo);

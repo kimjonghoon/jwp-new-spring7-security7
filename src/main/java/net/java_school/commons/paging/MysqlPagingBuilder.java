@@ -13,7 +13,6 @@ public class MysqlPagingBuilder implements PagingParameterBuilder {
 	public void applyPaging(Map<String, Object> map, int page, int recordsPerPage) {
 		Integer offset = (page - 1) * recordsPerPage;
 		Integer rowCount = recordsPerPage;
-		
 		map.put("offset", offset);
 		map.put("rowCount", rowCount);		
 	}
