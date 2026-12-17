@@ -48,6 +48,7 @@ public class MvcConfig implements WebMvcConfigurer {
 		messageSource.setFallbackToSystemLocale(false);
 		return messageSource;
 	}
+	
 	@Bean
 	public LocalValidatorFactoryBean validator() {
 		LocalValidatorFactoryBean factoryBean = new LocalValidatorFactoryBean();

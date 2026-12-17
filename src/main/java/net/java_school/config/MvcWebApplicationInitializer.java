@@ -29,7 +29,6 @@ public class MvcWebApplicationInitializer extends AbstractAnnotationConfigDispat
 		return new Filter[] { new HiddenHttpMethodFilter() };
 	}
 
-	//서블릿 등록 시 추가적인 서블릿 옵션을 줄 때 사용
 	@Override
 	protected void customizeRegistration(Dynamic registration) {
 		long maxFileSize = 1048576;
@@ -40,5 +39,4 @@ public class MvcWebApplicationInitializer extends AbstractAnnotationConfigDispat
 		registration.setMultipartConfig(multipartConfigElement);
 		super.customizeRegistration(registration);
 	}
-	
 }

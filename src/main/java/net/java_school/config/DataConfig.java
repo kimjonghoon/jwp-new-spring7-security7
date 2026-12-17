@@ -26,20 +26,13 @@ public class DataConfig {
 	}
 	
 	@Bean(name = "dataSource", destroyMethod = "close")
-	@Profile({"oracle"})
+	@Profile({"oracle", "default"})
 	public DataSource oracleDataSource() {
 		BasicDataSource dataSource = new BasicDataSource();
 		dataSource.setDriverClassName("oracle.jdbc.driver.OracleDriver");
 		dataSource.setUrl("jdbc:oracle:thin:@localhost:1521:XE");
 		dataSource.setUsername("java");
 		dataSource.setPassword("school");
-		/*
-		dataSource.setMaxTotal(100);
-		dataSource.setMaxWait(Duration.ofMillis(1000));
-		dataSource.setPoolPreparedStatements(true);
-		dataSource.setDefaultAutoCommit(true);
-		dataSource.setValidationQuery("SELECT 1 FROM DUAL");
-		*/
 		return dataSource;
 	}
 	
@@ -51,14 +44,18 @@ public class DataConfig {
 		dataSource.setUrl("jdbc:mysql://localhost:3306/javaskool");
 		dataSource.setUsername("java");
 		dataSource.setPassword("school");
-		/*
-		dataSource.setMaxTotal(100);
-		dataSource.setMaxWait(Duration.ofMillis(1000));
-		dataSource.setPoolPreparedStatements(true);
-		dataSource.setDefaultAutoCommit(true);
-		dataSource.setValidationQuery("SELECT 1");
-		*/
 		return dataSource;
+	}
+	
+	@Bean
+	public DatabaseIdProvider databaseIdProvider() {
+		VendorDatabaseIdProvider databaseIdProvider = new VendorDatabaseIdProvider();
+		Properties properties = new Properties();
+		properties.setProperty("Oracle","oracle");
+		properties.setProperty("MySQL","mysql");
+		properties.setProperty("MariaDB", "mysql");
+		databaseIdProvider.setProperties(properties);
+		return databaseIdProvider;
 	}
 
 	@Bean
@@ -68,18 +65,5 @@ public class DataConfig {
 		factoryBean.setDatabaseIdProvider(databaseIdProvider);
 		factoryBean.setConfigLocation(applicationContext.getResource("classpath:mybatis-config.xml"));
 		return factoryBean.getObject();
-	}
-	
-	@Bean
-	public DatabaseIdProvider databaseIdProvider() {
-		VendorDatabaseIdProvider databaseIdProvider = new VendorDatabaseIdProvider();
-		
-		Properties properties = new Properties();
-		properties.setProperty("Oracle","oracle");
-		properties.setProperty("MySQL","mysql");
-		properties.setProperty("MariaDB", "mysql");
-		databaseIdProvider.setProperties(properties);
-		
-		return databaseIdProvider;
 	}
 }
